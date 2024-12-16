@@ -3,11 +3,14 @@
 This project uses PostgreSQL database. This page contains the DDL necessary.
 
 1. `CREATE TABLE users (
-        id SERIAL PRIMARY KEY, 
-        email varchar(50) UNIQUE NOT NULL,
-        password_hash VARCHAR(100) NOT NULL,
-        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-)`
+    id SERIAL PRIMARY KEY,                  
+    publicId UUID NOT NULL DEFAULT gen_random_uuid(), 
+    email VARCHAR(50) UNIQUE NOT NULL,  
+    password_hash VARCHAR(100) NOT NULL, 
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT unique_public_id UNIQUE (publicId) 
+);
+
 
 
 2. `CREATE TABLE challenges (
