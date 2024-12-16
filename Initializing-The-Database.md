@@ -9,7 +9,7 @@ This project uses PostgreSQL database. This page contains the DDL necessary.
     password_hash VARCHAR(100) NOT NULL, 
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT unique_public_id UNIQUE (publicId) 
-);
+);`
 
 
 
