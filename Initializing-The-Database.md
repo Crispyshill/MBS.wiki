@@ -21,7 +21,9 @@ This project uses PostgreSQL database. This page contains the DDL necessary.
         description varchar(250) NOT NULL,
         points int NOT NULL,
         startDate TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        endDate TIMESTAMP
+        endDate TIMESTAMP,
+        externalid UUID NOT NULL DEFAULT gen_random_uuid(),
+        category varchar(50)
 )`
 
 
@@ -31,6 +33,18 @@ This project uses PostgreSQL database. This page contains the DDL necessary.
     challengeId INT NOT NULL,
     isCompleted BOOLEAN NOT NULL DEFAULT FALSE,
     completedDate TIMESTAMP DEFAULT NULL,
+    externalid UUID NOT NULL DEFAULT gen_random_uuid(),
     CONSTRAINT fk_user FOREIGN KEY (userId) REFERENCES users(id) ON DELETE CASCADE,
     CONSTRAINT fk_challenge FOREIGN KEY (challengeId) REFERENCES challenges(id) ON DELETE CASCADE
+)`
+
+
+4. `CREATE TABLE friends (
+    id SERIAL PRIMARY KEY,
+    userid INT NOT NULL,
+    friendid INT NOT NULL,
+    externalid UUID NOT NULL DEFAULT gen_random_uuid(),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_user FORGEIN KEY (userid) REFERENCES users(id) ON DELETE CASCADE,
+    CONSTRAINT fk_user FORGEIN KEY (friendid) REFERENCES users(id) ON DELETE CASCADE
 )`
