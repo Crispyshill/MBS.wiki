@@ -10,7 +10,7 @@ This project uses PostgreSQL database. This page contains the DDL necessary.
     firstname VARCHAR(50),
     lastname VARCHAR(50),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT unique_public_id UNIQUE (publicId) 
+    CONSTRAINT unique_public_id UNIQUE (externalid) 
 );`
 
 
