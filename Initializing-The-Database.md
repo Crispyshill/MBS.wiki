@@ -46,5 +46,5 @@ This project uses PostgreSQL database. This page contains the DDL necessary.
     externalid UUID NOT NULL DEFAULT gen_random_uuid(),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_user FORGEIN KEY (userid) REFERENCES users(id) ON DELETE CASCADE,
-    CONSTRAINT fk_user FORGEIN KEY (friendid) REFERENCES users(id) ON DELETE CASCADE
+    CONSTRAINT fk_friend FORGEIN KEY (friendid) REFERENCES users(id) ON DELETE CASCADE
 )`
